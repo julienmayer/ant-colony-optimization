@@ -1,0 +1,36 @@
+[MASTER]
+# Python code to execute, usually for sys.path manipulation
+init-hook='import sys; sys.path.append(".")'
+
+[MESSAGES CONTROL]
+# Disable specific warnings/errors that aren't relevant for this project
+disable=
+    import-error,           # Ignore import errors (dependencies might not be in the linter's path)
+    wrong-import-position,  # Allow imports after sys.path manipulation
+    invalid-name,           # Allow short variable names like Q, x, y
+    too-few-public-methods, # Allow simple classes
+    too-many-arguments,     # Allow functions with many parameters (common in scientific computing)
+    too-many-locals,        # Allow functions with many local variables
+    too-many-instance-attributes,  # Allow classes with many attributes
+    missing-module-docstring,      # Don't require docstrings everywhere
+    missing-class-docstring,
+    missing-function-docstring,
+    line-too-long,          # Don't enforce strict line length (use formatter instead)
+    redefined-outer-name,   # Allow reusing names from outer scope (common in examples)
+    unused-argument,        # Allow unused arguments (common for interface compliance)
+
+[BASIC]
+# Good variable names which should always be accepted
+good-names=i,j,k,x,y,Q,_
+
+[FORMAT]
+# Maximum number of characters on a single line (soft limit)
+max-line-length=120
+
+[DESIGN]
+# Maximum number of arguments for function / method
+max-args=10
+# Maximum number of locals for function / method body
+max-locals=20
+# Maximum number of attributes for a class
+max-attributes=15
